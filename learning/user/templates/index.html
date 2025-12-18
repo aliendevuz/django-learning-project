@@ -5,87 +5,91 @@
     <title>My Simple Blog</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f4f4f4;
-            margin: 0;
-            padding: 0;
-            color: #333;
+        :root{
+            --bg:#f6f8fb;
+            --card:#ffffff;
+            --muted:#6b7280;
+            --accent:#4f46e5;
+            --accent-2:#7c3aed;
+            --maxw:980px;
         }
 
-        header {
-            background: #222;
-            color: #fff;
-            padding: 20px;
-            text-align: center;
+        *{box-sizing:border-box}
+        body{
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+            background:var(--bg);
+            margin:0; color:#0f172a; -webkit-font-smoothing:antialiased;
         }
 
-        nav a {
-            color: #fff;
-            margin: 0 10px;
-            text-decoration: none;
-            font-weight: bold;
+        header{
+            background:linear-gradient(90deg,var(--accent),var(--accent-2));
+            color:#fff; padding:18px 0;
         }
 
-        .container {
-            max-width: 900px;
-            margin: 30px auto;
-            padding: 0 15px;
-        }
+        .nav-row{max-width:var(--maxw);margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 16px}
+        .brand{font-weight:700;font-size:1.25rem;letter-spacing:.2px}
+        nav a{color:rgba(255,255,255,.95);margin-left:18px;text-decoration:none;font-weight:600;font-size:.95rem}
 
-        article {
-            background: #fff;
-            padding: 20px;
-            margin-bottom: 20px;
-            border-radius: 6px;
-        }
+        .hero{max-width:var(--maxw);margin:22px auto 8px;padding:0 16px;color:#0f172a}
+        .hero h1{margin:6px 0 6px;font-size:1.9rem}
+        .hero p{margin:0;color:var(--muted)}
 
-        article h2 {
-            margin-top: 0;
-        }
+        .container{max-width:var(--maxw);margin:20px auto;padding:0 16px;display:grid;grid-template-columns:1fr;gap:18px}
 
-        .meta {
-            font-size: 14px;
-            color: #777;
-            margin-bottom: 10px;
-        }
+        .post-card{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(15,23,42,0.06);display:flex;gap:16px;align-items:flex-start}
+        .avatar{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:1.05rem;flex:0 0 64px}
+        .post-body{flex:1}
+        .post-body h2{margin:0 0 6px;font-size:1.15rem}
+        .meta{font-size:.875rem;color:var(--muted);margin-bottom:8px}
+        .badges{display:flex;gap:8px;margin-top:8px}
+        .badge{background:#eef2ff;color:var(--accent);padding:6px 8px;border-radius:999px;font-size:.75rem;font-weight:600}
+        .excerpt{color:#111827;margin-top:8px;line-height:1.5}
 
-        footer {
-            background: #222;
-            color: #fff;
-            text-align: center;
-            padding: 15px;
-            margin-top: 40px;
+        footer{max-width:var(--maxw);margin:36px auto 28px;padding:18px 16px;text-align:center;color:var(--muted)}
+
+        @media (min-width:900px){
+            .container{grid-template-columns:1fr}
+            .hero h1{font-size:2.25rem}
         }
     </style>
 </head>
 <body>
 
 <header>
-    <h1>My Simple Blog</h1>
-    <nav>
-        <a href="#">Home</a>
-        <a href="#">About</a>
-        <a href="#">Contact</a>
-    </nav>
+    <div class="nav-row">
+        <div class="brand">My Simple Blog</div>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#">About</a>
+            <a href="#">Contact</a>
+        </nav>
+    </div>
 </header>
 
-<div class="container">
+<main class="hero">
+    <h1>Thoughts, experiments, and learning</h1>
+    <p>Short notes and examples from my Django learning project.</p>
+</main>
+
+<section class="container">
     {% for i in info %}
-    <article>
-        <h2> Blog Post № {{i.id}}</h2>
-        <div class="meta">Posted on January 1, 2025</div>
-        <p>
-            My name is {{i.full_name}}.  
-            Here I share my thoughts, ideas, and experiments.
-            I am {{i.age}} years old.
-            My hobby is {{i.hobby}}
-        </p>
+    <article class="post-card">
+        <div class="avatar">{{ i.full_name|slice:":1"|upper }}</div>
+        <div class="post-body">
+            <h2>Blog Post № {{ i.id }}</h2>
+            <div class="meta">Posted on January 1, 2025 · <span style="color:var(--muted)">Age {{ i.age }}</span></div>
+            <div class="excerpt">My name is {{ i.full_name }}. Here I share my thoughts, ideas, and experiments.</div>
+            <div class="badges">
+                <div class="badge">Hobby: {{ i.hobby }}</div>
+            </div>
+        </div>
     </article>
     {% endfor %}
-    
-</div>
+</section>
 
 <footer>
     <p>© 2025 My Simple Blog</p>
